@@ -9,52 +9,54 @@
     <style>
         body {
             font-family: 'Quicksand', sans-serif;
-            background-color: #e2f7d2;
+            background-color: #e2f7d2; /* Hijau latar belakang */
         }
         .bento-card {
             background: white;
             border-radius: 40px;
             box-shadow: 0 8px 0px rgba(0,0,0,0.02);
             border: 1px solid #f0f0f0;
+            transition: transform 0.2s;
         }
-        .input-field {
+        .input-garden {
             border: 2px solid #ffccb3;
-            border-radius: 15px;
+            border-radius: 18px;
             padding: 10px 15px;
             width: 100%;
             outline: none;
-            background-color: #fff9f5;
+            background-color: #fffaf7;
+            font-size: 14px;
         }
-        .btn-garden {
-            border-radius: 20px;
-            transition: all 0.2s;
-        }
-        .btn-garden:active { transform: scale(0.98); }
+        .input-garden:focus { border-color: #f58d5d; }
         
-        /* Animasi mengapung untuk karakter */
+        /* Efek animasi karakter mengapung */
         @keyframes float {
             0% { transform: translateY(0px); }
             50% { transform: translateY(-10px); }
             100% { transform: translateY(0px); }
         }
-        .character-float { animation: float 3s ease-in-out infinite; }
+        .float-anim { animation: float 3s ease-in-out infinite; }
+        
+        /* Custom Scrollbar untuk Terminal */
+        #terminal::-webkit-scrollbar { width: 6px; }
+        #terminal::-webkit-scrollbar-thumb { background: #1a3a20; border-radius: 10px; }
     </style>
 </head>
 <body class="p-4 md:p-8">
 
-    <header class="max-w-5xl mx-auto mb-8 bg-[#dff3ba] py-6 rounded-[50px] border-b-4 border-[#c5e38d] relative overflow-hidden">
-        <div class="flex justify-between items-center px-10">
+    <header class="max-w-5xl mx-auto mb-8 bg-[#dff3ba] py-6 rounded-[50px] border-b-4 border-[#c5e38d] relative">
+        <div class="flex justify-between items-center px-6 md:px-12">
             <div class="flex gap-4">
-                <span class="text-4xl character-float">🍓</span>
-                <span class="text-4xl character-float" style="animation-delay: 0.5s">🌱</span>
+                <span class="text-4xl float-anim">🍓</span>
+                <span class="text-4xl float-anim hidden md:block" style="animation-delay: 0.5s">🌱</span>
             </div>
             <div class="text-center">
                 <h1 class="text-4xl font-extrabold text-[#e94e77] tracking-tighter">GARDEN <span class="text-[#f58d5d]">GOTCHI</span></h1>
-                <p class="text-[10px] font-bold text-gray-500 tracking-widest uppercase mt-1">Diorama Smart Garden</p>
+                <p class="text-[10px] font-bold text-gray-500 tracking-[0.2em] uppercase mt-1">Diorama Smart Garden</p>
             </div>
             <div class="flex gap-4">
-                <span class="text-4xl character-float" style="animation-delay: 1s">🍎</span>
-                <span class="text-4xl character-float" style="animation-delay: 1.5s">🐥</span>
+                <span class="text-4xl float-anim" style="animation-delay: 1s">🍎</span>
+                <span class="text-4xl float-anim hidden md:block" style="animation-delay: 1.5s">🐥</span>
             </div>
         </div>
     </header>
@@ -64,8 +66,198 @@
         <div class="bento-card p-8">
             <div class="flex items-center gap-2 mb-6 text-[#f58d5d]">
                 <span class="text-xl">☁️</span>
-                <h2 class="font-bold">Firebase Cloud Sync</h2>
+                <h2 class="font-bold text-lg">Firebase Cloud Sync</h2>
             </div>
             <div class="space-y-4">
                 <div>
-                    <label class="text-
+                    <label class="text-[10px] font-bold text-orange-300 ml-2 uppercase">API Key</label>
+                    <input type="password" id="apiKey" class="input-garden" placeholder="Enter API Key">
+                </div>
+                <div>
+                    <label class="text-[10px] font-bold text-orange-300 ml-2 uppercase">Database URL</label>
+                    <input type="text" id="dbUrl" class="input-garden" placeholder="https://your-db.firebaseio.com">
+                </div>
+                <div>
+                    <label class="text-[10px] font-bold text-orange-300 ml-2 uppercase">Node Path</label>
+                    <input type="text" id="nodePath" class="input-garden" placeholder="sensor/data">
+                </div>
+                <button id="btnConnectFirebase" class="w-full py-4 bg-[#f5b38d] text-white font-bold rounded-[25px] shadow-lg hover:brightness-95 active:scale-[0.98] transition mt-2">
+                    🔗 Connect with Firebase
+                </button>
+            </div>
+        </div>
+
+        <div class="bento-card p-8">
+            <div class="flex items-center gap-2 mb-2 text-[#e94e77]">
+                <span class="text-xl">ᛒ</span>
+                <h2 class="font-bold text-lg">Micro:bit Bluetooth</h2>
+            </div>
+            <p class="text-[11px] text-red-400 font-bold mb-8 leading-tight">
+                Make sure that your Micro:bit is on and extension <span class="underline">Bluetooth UART</span> is active in Makecode.
+            </p>
+            <div class="space-y-4 pt-4">
+                <button id="btnConnectBle" class="w-full py-4 bg-[#e94e77] text-white font-bold rounded-[25px] shadow-lg hover:brightness-95 active:scale-[0.98] transition">
+                    Connect with Micro:bit
+                </button>
+                <button id="btnDisconnectBle" class="w-full py-4 bg-gray-300 text-white font-bold rounded-[25px] cursor-not-allowed">
+                    ✕ Disconnect
+                </button>
+            </div>
+        </div>
+
+        <div class="col-span-1 md:col-span-2 bg-[#b8e994] p-5 rounded-[35px] flex flex-wrap justify-between items-center border-b-4 border-[#94d36d]">
+            <div class="ml-4">
+                <h3 class="font-bold text-[#3d6e1e] flex items-center gap-2">🤖 System Mode</h3>
+                <p class="text-[10px] text-[#558b2f] font-medium">Automatic: Relay controlled by sensor. Manual: Relay controlled by toggle.</p>
+            </div>
+            <div class="flex gap-3 mt-3 md:mt-0">
+                <button id="setAuto" class="px-6 py-2 bg-[#78c850] text-white rounded-full text-xs font-bold shadow-md hover:bg-[#6ab346]">🤖 Automatic</button>
+                <button id="setManual" class="px-6 py-2 bg-[#4a7c2c] text-white rounded-full text-xs font-bold shadow-md hover:bg-[#3d6624]">✋ Manual</button>
+            </div>
+        </div>
+
+        <div class="col-span-1 md:col-span-2 mt-4">
+            <div class="bg-white/70 text-[#e94e77] font-bold px-6 py-1 rounded-full w-max text-sm mb-6 border border-white shadow-sm">
+                ((•)) Live Sensor Data
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+                <div class="bg-[#bae1ff] p-8 rounded-[40px] border-b-[6px] border-[#89c4f4]">
+                    <h4 class="text-blue-700 font-bold text-sm mb-4">Ultrasonik 1 - P0 / P1 💧</h4>
+                    <div class="flex items-end gap-2 bg-white/40 p-4 rounded-2xl w-fit min-w-[100px]">
+                        <span class="text-4xl font-bold text-blue-600" id="valUltra1">--</span>
+                        <span class="text-blue-600 font-bold text-sm mb-1">cm</span>
+                    </div>
+                    <p class="text-[10px] text-blue-800/60 mt-4 leading-tight font-bold italic">The pump turns on if the distance is 30 cm or more</p>
+                    <div class="w-full bg-white/30 h-1.5 rounded-full mt-2"></div>
+                </div>
+
+                <div class="flex flex-col items-center justify-center py-4">
+                    <div class="bg-[#ffb3c1] w-48 h-48 rounded-[60px] border-8 border-white shadow-xl flex flex-col items-center justify-center text-center p-4 relative">
+                        <h4 class="text-[#e94e77] font-bold text-2xl">Relay</h4>
+                        <span class="text-yellow-400 text-3xl my-1 drop-shadow-sm">⚡</span>
+                        <p class="text-[9px] text-pink-700 font-bold mb-3">Pin P13 - control the pump</p>
+                        <button id="relayToggle" class="bg-[#e94e77] text-white px-8 py-2 rounded-full font-extrabold shadow-lg hover:scale-105 active:scale-95 transition">OFF</button>
+                    </div>
+                    <div class="flex gap-4 mt-6 opacity-80">
+                        <span class="text-2xl float-anim">🌱</span>
+                        <span class="text-2xl float-anim" style="animation-delay: 0.3s">🍎</span>
+                        <span class="text-2xl float-anim" style="animation-delay: 0.6s">🐥</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-6">
+                    <div class="bg-[#f3ff9d] p-6 rounded-[35px] border-b-[6px] border-[#d4e157]">
+                        <h4 class="text-yellow-700 font-bold text-sm mb-2">Ultrasonik 2 - P3/P8 - Ember 🚢</h4>
+                        <div class="flex items-center gap-2">
+                             <div class="bg-white/50 px-4 py-2 rounded-xl text-2xl font-bold text-yellow-600" id="valUltra2">--</div>
+                             <span class="text-yellow-700 font-bold text-sm">cm</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#ffdcae] p-6 rounded-[35px] border-b-[6px] border-[#ffb74d] text-center flex-grow">
+                        <h4 class="text-orange-700 font-bold text-sm mb-2 uppercase tracking-tighter">Suhu</h4>
+                        <div class="relative inline-block mb-2">
+                             <div class="w-12 h-12 bg-white rounded-full mx-auto border-2 border-orange-200 flex items-center justify-center shadow-inner">
+                                <span class="text-[10px] text-gray-400 font-black italic">TIMER</span>
+                             </div>
+                        </div>
+                        <div class="block">
+                            <div class="bg-white/50 px-5 py-1 rounded-full inline-block font-bold text-orange-600 text-xl">
+                                <span id="valSuhu">--</span>°C
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-span-1 md:col-span-2 mt-8">
+            <div class="bg-white/70 text-blue-400 font-bold px-6 py-1 rounded-full w-max text-sm mb-4 border border-white">
+                Grafik riwayat
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bento-card h-60 p-6 flex flex-col">
+                    <div class="flex items-center gap-2 text-red-400 font-bold text-xs mb-4">
+                        <span class="text-lg">📊</span> JARAK (CM)
+                    </div>
+                    <div class="flex-grow bg-gray-50 rounded-3xl border-2 border-dashed border-gray-100 flex items-center justify-center text-gray-300 italic text-xs">
+                        Canvas Chart Area
+                    </div>
+                </div>
+                <div class="bento-card h-60 p-6 flex flex-col">
+                    <div class="flex items-center gap-2 text-orange-400 font-bold text-xs mb-4">
+                        <span class="text-lg">📈</span> JARAK MANUAL (CM)
+                    </div>
+                    <div class="flex-grow bg-gray-50 rounded-3xl border-2 border-dashed border-gray-100 flex items-center justify-center text-gray-300 italic text-xs">
+                        Canvas Chart Area
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-5xl mx-auto mt-12 mb-10">
+        <div class="bg-[#0b1a0e] rounded-[35px] border-[6px] border-[#162e1a] shadow-2xl overflow-hidden">
+            <div class="bg-[#162e1a] px-6 py-3 flex justify-between items-center">
+                <div class="flex gap-2">
+                    <div class="w-3 h-3 rounded-full bg-red-500 shadow-sm"></div>
+                    <div class="w-3 h-3 rounded-full bg-yellow-500 shadow-sm"></div>
+                    <div class="w-3 h-3 rounded-full bg-green-500 shadow-sm"></div>
+                </div>
+                <span class="text-[10px] font-mono text-green-800 font-bold uppercase tracking-widest">system_terminal - smartgardenmicrobit</span>
+                <button onclick="document.getElementById('terminal').innerHTML=''" class="text-[10px] text-white/40 border border-white/10 px-3 py-1 rounded-full hover:bg-white/5 hover:text-white transition">🗑 Clear</button>
+            </div>
+            <div id="terminal" class="p-6 h-52 font-mono text-[11px] text-green-400 overflow-y-auto leading-relaxed">
+                <p class="opacity-50"># System initialized...</p>
+                <p class="opacity-50"># Waiting for user action...</p>
+                <p class="text-white mt-1">> Ready to connect.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /** * LOGIKA ASLI KAMU TARUH DI SINI 
+         * Saya sudah siapkan helper untuk update UI agar kamu gampang panggilnya
+         */
+
+        // 1. Fungsi untuk menambah baris di terminal
+        function logToTerminal(message) {
+            const term = document.getElementById('terminal');
+            const p = document.createElement('p');
+            p.innerHTML = `<span class="text-green-700">${new Date().toLocaleTimeString()}</span> > ${message}`;
+            term.appendChild(p);
+            term.scrollTop = term.scrollHeight;
+        }
+
+        // 2. Fungsi untuk update angka sensor di layar
+        // Panggil ini dari dalam callback Bluetooth atau Firebase kamu
+        function updateDisplay(u1, u2, temp) {
+            if(u1 !== undefined) document.getElementById('valUltra1').innerText = u1;
+            if(u2 !== undefined) document.getElementById('valUltra2').innerText = u2;
+            if(temp !== undefined) document.getElementById('valSuhu').innerText = temp;
+        }
+
+        // CONTOH Event Listener untuk tombol (Silahkan diisi dengan logika asli kamu)
+        
+        document.getElementById('btnConnectBle').addEventListener('click', () => {
+            logToTerminal("Scanning for Micro:bit Bluetooth...");
+            // Tambahkan logika navigator.bluetooth.requestDevice() kamu di sini
+        });
+
+        document.getElementById('btnConnectFirebase').addEventListener('click', () => {
+            const key = document.getElementById('apiKey').value;
+            logToTerminal("Connecting to Firebase Database...");
+            // Tambahkan logika firebase.initializeApp() kamu di sini
+        });
+
+        document.getElementById('relayToggle').addEventListener('click', function() {
+            const isOff = this.innerText === "OFF";
+            this.innerText = isOff ? "ON" : "OFF";
+            this.style.backgroundColor = isOff ? "#4ade80" : "#e94e77";
+            logToTerminal(`Relay manual command: ${this.innerText}`);
+        });
+
+    </script>
+</body>
+</html>
